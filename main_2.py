@@ -27,26 +27,16 @@ graph = Graph()
 
 
 #Task 3 - Reading triples from Json files
-
-import json                                           
-#importing json.
+import json
 
 def read_json_files(json_files):
-#Creating function to read json files.                      
 
-   for i, json_file in enumerate(json_files,start = 1):
-#for loop with enumerate - allows us to loop through json files while keeping track of index. 
-#  
-       with open(json_file,"r") as data:
-#reading json file - "r" stands for read and we assign it to variable data.  
-#          
-           graph = json.load(data)
-#
-           print(f"Graph{i} = {graph}\n")
-#printing graph - output printed on different lines with increasing index.     
+    for json_file in json_files:
 
-json_files = ["Data_json_files/graph_1.jsn"]
-#creating the list of json files to be used - (Data_json_files is folder where json files are stored.)
+        with open(json_file,"r") as data:
+            graph = json.load(data)
 
+    print(f"Graph from json file : {graph}") 
+
+json_files = ["Data/graph_1.jsn"]
 read_json_files(json_files)
-#calling function to read json files.
