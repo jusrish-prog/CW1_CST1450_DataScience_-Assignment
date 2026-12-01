@@ -94,13 +94,50 @@ class Graph:
 
 #Task 5 - Union find implementation and Kruskal Algorithm
 
+    def union_find(self):
+        vertices = self.list_vertices()
+        self.parent = {}
+        
+        for vertex in vertices:
+            self.parent[vertex] = vertex
+            
+    def find(self,vertex):
+        while self.parent[vertex] != vertex:
+            vertex = self.parent[vertex]
+        return vertex
+        
+    def union(self,vertex_1,vertex_2):
+        root_1 = self.find(vertex_1)
+        root_2 = self.find(vertex_2)
+
+        if root_1 != root_2:
+            self.parent[root_1] = root_2
+
+
     def mst_method(self):
+
+        vertices = self.list_vertices()
         mst_edges = []
         total_weight = 0
 
         if self.check_connection() == False:
             raise Exception("Graph is not connected!")
-        pass
+        
+        else:
+            self.union_find()
+            self.edges.sort(key= lambda edge: edge.weight)
+
+            for edge in self.edges:
+                root_1 = self.find(edge.vertex_1)
+                root_2 = self.find(edge.vertex_2)
+
+                if root_1  == root_2:
+                    continue
+                else:
+                    mst_edges.append(edge)
+                    self.union(edge.vertex_1,edge.vertex_2)
+                    total_weight += edge.weight
+                
 
         return mst_edges, total_weight
 
