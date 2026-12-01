@@ -116,7 +116,7 @@ class Graph:
         if root_1 != root_2:
             self.parent[root_1] = root_2
 
-    def kruskal(self,edge): 
+    def kruskal(self): 
     
         vertices = self.list_vertices()
         mst_edges = []
