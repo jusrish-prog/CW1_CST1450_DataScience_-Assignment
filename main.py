@@ -94,71 +94,31 @@ class Graph:
 
 #Task 5 - Union find implementation and Kruskal Algorithm
 
-#     def union_find(self):
-        
-#         vertices = self.list_vertices()
-#         self.parent = {}
-        
-#         for vertex in vertices:
-#             self.parent[vertex] = vertex
-            
-        
-#     def find(self, vertex):
-        
-#         while self.parent[vertex] != vertex:
-#             vertex = self.parent[vertex]
-                        
-#         return vertex
-        
+    def mst_method(self):
+        mst_edges = []
+        total_weight = 0
 
-#     def union(self,vertex_1,vertex_2):
+        if self.check_connection() == False:
+            raise Exception("Graph is not connected!")
+        pass
+
+        return mst_edges, total_weight
+
+
+# graph.mst_method()   
         
-#         root_1 = self.find(vertex_1)
-#         root_2 = self.find(vertex_2)
-    
-#         if root_1 != root_2:
-#             self.parent[root_1] = root_2
+# edge_1 = Edge("A","B",3)
+# edge_2 = Edge("C","D",2)
+# graph = Graph()
 
-#     def kruskal(self): 
-    
-#         vertices = self.list_vertices()
-#         mst_edges = []
-#         total_weight = 0
-        
-#         if self.check_connection() == False:
-            
-#             raise Exception("Graph is not connected!")
-            
-#         else:
-#             self.union_find()
-#             self.edges.sort(key=lambda edge: edge.weight)
-            
-#             for edge in self.edges:
-#                 root_1 = self.find(edge.vertex_1)
-#                 root_2 = self.find(edge.vertex_2)
+# graph.add_edge(edge_1)
+# graph.add_edge(edge_2)
 
-#                 if root_1 == root_2:
-#                     continue
-                    
-#                 else:
-#                     mst_edges.append(edge)
-#                     self.union(edge.vertex_1,edge.vertex_2)
-#                     total_weight += edge.weight
+# for edge in graph.edges:
+#     print(edge.vertex_1, edge.vertex_2, edge.weight) 
 
-#             return mst_edges, total_weight
-        
-edge_1 = Edge("A","B",3)
-edge_2 = Edge("C","D",2)
-graph = Graph()
+# print(graph.list_vertices())
+# print(graph.adjacent_vertices("B","A"))
+# print(graph.neighbours("B"))
 
-graph.add_edge(edge_1)
-graph.add_edge(edge_2)
-
-for edge in graph.edges:
-    print(edge.vertex_1, edge.vertex_2, edge.weight) 
-
-print(graph.list_vertices())
-print(graph.adjacent_vertices("B","A"))
-print(graph.neighbours("B"))
-
-print(graph.check_connection())
+# print(graph.check_connection())
