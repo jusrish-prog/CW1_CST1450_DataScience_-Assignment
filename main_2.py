@@ -35,8 +35,6 @@ for edge in graph.edges:
 
 
 
-
-
 # Task 3 - Reading triples from Json files
 
 import json
