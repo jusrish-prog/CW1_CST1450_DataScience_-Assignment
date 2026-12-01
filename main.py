@@ -56,104 +56,109 @@ class Graph:
                 neighbours.append(edge.vertex_1)
 
         return neighbours
+    
 
 #Task 4 - Checking if graph is connected using Depth First Search
 
     def check_connection(self):
-    
-        vertices = self.list_vertices()
+
         stack = []
         visited = []
-    
+
+        vertices = self.list_vertices()
         vertices_list = list(vertices)
-        
+
         initial_node = vertices_list[0]
         stack.append(initial_node)
-        
+
         while len(stack) != 0:
             current_node = stack.pop()
-    
+
             if current_node not in visited:
                 visited.append(current_node)
-    
-                neighbours = self.neighbours(current_node)
-    
-                for neighbour in neighbours:
-                    
-                    if neighbour not in visited:
-                        
+
+                for neighbour in self.neighbours(current_node):
+
+                    if neighbour in visited:
+                        continue
+
+                    else:
                         stack.append(neighbour)
-    
+
         if len(visited) == len(vertices):
             return True
         else:
             return False
+                
+                    
 
 #Task 5 - Union find implementation and Kruskal Algorithm
 
-    def union_find(self):
+#     def union_find(self):
         
-        vertices = self.list_vertices()
-        self.parent = {}
+#         vertices = self.list_vertices()
+#         self.parent = {}
         
-        for vertex in vertices:
-            self.parent[vertex] = vertex
+#         for vertex in vertices:
+#             self.parent[vertex] = vertex
             
         
-    def find(self, vertex):
+#     def find(self, vertex):
         
-        while self.parent[vertex] != vertex:
-            vertex = self.parent[vertex]
+#         while self.parent[vertex] != vertex:
+#             vertex = self.parent[vertex]
                         
-        return vertex
+#         return vertex
         
 
-    def union(self,vertex_1,vertex_2):
+#     def union(self,vertex_1,vertex_2):
         
-        root_1 = self.find(vertex_1)
-        root_2 = self.find(vertex_2)
+#         root_1 = self.find(vertex_1)
+#         root_2 = self.find(vertex_2)
     
-        if root_1 != root_2:
-            self.parent[root_1] = root_2
+#         if root_1 != root_2:
+#             self.parent[root_1] = root_2
 
-    def kruskal(self): 
+#     def kruskal(self): 
     
-        vertices = self.list_vertices()
-        mst_edges = []
-        total_weight = 0
+#         vertices = self.list_vertices()
+#         mst_edges = []
+#         total_weight = 0
         
-        if self.check_connection() == False:
+#         if self.check_connection() == False:
             
-            raise Exception("Graph is not connected!")
+#             raise Exception("Graph is not connected!")
             
-        else:
-            self.union_find()
-            self.edges.sort(key=lambda edge: edge.weight)
+#         else:
+#             self.union_find()
+#             self.edges.sort(key=lambda edge: edge.weight)
             
-            for edge in self.edges:
-                root_1 = self.find(edge.vertex_1)
-                root_2 = self.find(edge.vertex_2)
+#             for edge in self.edges:
+#                 root_1 = self.find(edge.vertex_1)
+#                 root_2 = self.find(edge.vertex_2)
 
-                if root_1 == root_2:
-                    continue
+#                 if root_1 == root_2:
+#                     continue
                     
-                else:
-                    mst_edges.append(edge)
-                    self.union(edge.vertex_1,edge.vertex_2)
-                    total_weight += edge.weight
+#                 else:
+#                     mst_edges.append(edge)
+#                     self.union(edge.vertex_1,edge.vertex_2)
+#                     total_weight += edge.weight
 
-            return mst_edges, total_weight
+#             return mst_edges, total_weight
         
-# edge_1 = Edge("A","B",3)
-# edge_2 = Edge("C","B",2)
-# graph = Graph()
+edge_1 = Edge("A","B",3)
+edge_2 = Edge("C","D",2)
+graph = Graph()
 
-# graph.add_edge(edge_1)
-# graph.add_edge(edge_2)
+graph.add_edge(edge_1)
+graph.add_edge(edge_2)
 
-# for edge in graph.edges:
-#     print(edge.vertex_1, edge.vertex_2, edge.weight) 
+for edge in graph.edges:
+    print(edge.vertex_1, edge.vertex_2, edge.weight) 
 
-# print(graph.list_vertices())
-# print(graph.adjacent_vertices("B","C"))
-# print(graph.neighbours("D"))
+print(graph.list_vertices())
+print(graph.adjacent_vertices("B","A"))
+print(graph.neighbours("B"))
+
+print(graph.check_connection())
