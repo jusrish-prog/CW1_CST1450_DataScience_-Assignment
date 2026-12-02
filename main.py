@@ -117,6 +117,20 @@ class Graph:
         if root_1 != root_2:
             self.parent[root_1] = root_2
 
+    def mst(self):
+        edges = self.edges
+        edges.sort(self.edges)
+        mst_edges = []
+        total_weight = 0
+
+        if self.check_connection() == False:
+            raise Exception("Graph is not connected!")
+        
+        else:
+            pass
+
+        
+
 
         
         
