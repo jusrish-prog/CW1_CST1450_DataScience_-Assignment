@@ -115,7 +115,7 @@ class Graph:
         root_2 = self.find(vertex_2)
 
         if root_1 != root_2:
-            self.parent[root_1] = [root_2]
+            self.parent[root_1] = root_2
 
 
         
@@ -156,7 +156,8 @@ for edge in graph.edges:
 # print(graph.check_connection())
 
 print(graph.union_find())
-print(graph.union("A","C"))
+graph.union("A","C")
+
 
 
 print(graph.find("A"))
