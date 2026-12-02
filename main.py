@@ -106,8 +106,8 @@ class Graph:
 
     def find(self,vertex):
         while self.parent[vertex] != vertex:
-            continue
-        
+            vertex = self.parent[vertex]
+
         return vertex
 
     def union(self,vertex_1,vertex_2):
@@ -116,6 +116,8 @@ class Graph:
 
         if root_1 != root_2:
             self.parent[root_1] = [root_2]
+
+
         
         
 
@@ -147,10 +149,14 @@ graph.add_edge(edge_2)
 for edge in graph.edges:
     print(edge.vertex_1, edge.vertex_2, edge.weight) 
 
-print(graph.list_vertices())
-print(graph.adjacent_vertices("B","A"))
-print(graph.neighbours("B"))
+# print(graph.list_vertices())
+# print(graph.adjacent_vertices("B","A"))
+# print(graph.neighbours("B"))
 
-print(graph.check_connection())
+# print(graph.check_connection())
+
 print(graph.union_find())
-print(graph.find("C"))
+print(graph.union("A","C"))
+
+
+print(graph.find("A"))
