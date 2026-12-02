@@ -144,18 +144,18 @@ class Graph:
 
 # graph.mst_method()   
         
-# edge_1 = Edge("A","B",3)
-# edge_2 = Edge("C","D",2)
-# graph = Graph()
+edge_1 = Edge("A","B",3)
+edge_2 = Edge("C","B",2)
+graph = Graph()
 
-# graph.add_edge(edge_1)
-# graph.add_edge(edge_2)
+graph.add_edge(edge_1)
+graph.add_edge(edge_2)
 
-# for edge in graph.edges:
-#     print(edge.vertex_1, edge.vertex_2, edge.weight) 
+for edge in graph.edges:
+    print(edge.vertex_1, edge.vertex_2, edge.weight) 
 
-# print(graph.list_vertices())
-# print(graph.adjacent_vertices("B","A"))
-# print(graph.neighbours("B"))
+print(graph.list_vertices())
+print(graph.adjacent_vertices("B","A"))
+print(graph.neighbours("B"))
 
-# print(graph.check_connection())
+print(graph.check_connection())
