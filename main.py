@@ -143,18 +143,6 @@ class Graph:
                     
             return mst_edges, total_weight
  
-#Task 6 - Finding MST from graph in Json files
-
-
-
-
-
-
-
-
-
-
-
 
 
 #Checking and Testing of Edge/Graph
@@ -179,6 +167,7 @@ graph.add_edge(edge_2)
 # graph.union("A","C")
 # print(graph.parent)
 # print(graph.find("A"))
+
 mst_edges, total_weight = graph.mst()
 for edge in mst_edges:
     print(edge.vertex_1, edge.vertex_2, edge.weight)
