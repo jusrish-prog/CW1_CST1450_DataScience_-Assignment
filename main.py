@@ -118,8 +118,7 @@ class Graph:
             self.parent[root_1] = root_2
 
     def mst(self):
-        edges = self.edges
-        edges.sort(self.edges)
+        vertices = self.list_vertices()
         mst_edges = []
         total_weight = 0
 
@@ -127,15 +126,22 @@ class Graph:
             raise Exception("Graph is not connected!")
         
         else:
-            pass
+            self.union_find()
+            self.edges.sort(key= lambda edge: edge.weight)
 
-        
+            for edge in self.edges:
+                if self.find(edge.vertex_1) == self.find(edge.vertex_2):
+                    continue
+                else:
 
+                    mst_edges.append(edge)
+                    self.union(edge.vertex_1, edge.vertex_2)
+                    total_weight += edge.weight
 
-        
-        
-
-
+                    if len(mst_edges) == len(vertices) - 1:
+                        break
+                    
+            return mst_edges, total_weight
  
 #Task 6 - Finding MST from graph in Json files
 
@@ -160,8 +166,8 @@ graph = Graph()
 graph.add_edge(edge_1)
 graph.add_edge(edge_2)
 
-for edge in graph.edges:
-    print(edge.vertex_1, edge.vertex_2, edge.weight) 
+# for edge in graph.edges:
+#     print(edge.vertex_1, edge.vertex_2, edge.weight) 
 
 # print(graph.list_vertices())
 # print(graph.adjacent_vertices("B","A"))
@@ -169,9 +175,12 @@ for edge in graph.edges:
 
 # print(graph.check_connection())
 
-print(graph.union_find())
-graph.union("A","C")
+# print(graph.union_find())
+# graph.union("A","C")
+# print(graph.parent)
+# print(graph.find("A"))
+mst_edges, total_weight = graph.mst()
+for edge in mst_edges:
+    print(edge.vertex_1, edge.vertex_2, edge.weight)
 
-
-
-print(graph.find("A"))
+print(f"Total Weight of Mst: {total_weight}")
