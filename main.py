@@ -136,37 +136,36 @@ class Graph:
 
 
 #Checking and Testing of Edge/Graph
+if __name__ == "__main__":
 
-edge_1 = Edge("A","B",3)
-edge_2 = Edge("D","B",2)
-edge_3 = Edge("A","D",5)
-graph = Graph()
+    edge_1 = Edge("A","B",3)
+    edge_2 = Edge("D","B",2)
+    edge_3 = Edge("A","D",5)
+    graph = Graph()
 
-graph.add_edge(edge_1)
-graph.add_edge(edge_2)
-graph.add_edge(edge_3)
+    graph.add_edge(edge_1)
+    graph.add_edge(edge_2)
+    graph.add_edge(edge_3)
 
-graph.union_find()
-print(graph.parent)
+    for edge in graph.edges:
+        print(edge.vertex_1, edge.vertex_2, edge.weight) 
 
-graph.find("A")
-
-# for edge in graph.edges:
-#     print(edge.vertex_1, edge.vertex_2, edge.weight) 
-
-# print(graph.list_vertices())
-# print(graph.adjacent_vertices("B","A"))
-# print(graph.neighbours("B"))
+    # print(graph.list_vertices())
+    # print(graph.adjacent_vertices("B","A"))
+    # print(graph.neighbours("B"))
 
 
 
-# graph.union_find()
-# graph.union("A","D")
-# print(graph.parent)
-# print(graph.find("A"))
-# print(graph.check_connection())
+    graph.union_find()
+    # graph.union("A","D")
 
-mst_edges, total_weight = graph.mst()
-for edge in mst_edges:
-    print(edge.vertex_1, edge.vertex_2, edge.weight)
-print(f"Total Weight = {total_weight}")
+    print(graph.parent)
+    print(graph.find("A"))
+    
+    print(graph.check_connection())
+    print(graph.parent)
+
+    mst_edges, total_weight = graph.mst()
+    for edge in mst_edges:
+        print(edge.vertex_1, edge.vertex_2, edge.weight)
+    print(f"Total Weight = {total_weight}")
