@@ -14,13 +14,13 @@ def check_triples(list_triples):
             raise ValueError("An edge must have 3 elements!")
 
         elif not isinstance(edge[0],str):
-            raise TypeError("v1 must be a string!")
+            raise TypeError("vertex 1 must be a string!")
         
         elif not isinstance(edge[1],str):
-            raise TypeError("v2 must be a string!")
+            raise TypeError("vertex 2 must be a string!")
         
         elif not isinstance(edge[2],(int,float)):
-            raise ValueError("w must be a number!")
+            raise ValueError("weight must be a number!")
     
         else:
             edge_object = Edge(edge[0],edge[1],edge[2])
@@ -36,7 +36,7 @@ for edge in graph.edges:
 
 
 
-# Task 3 - Reading triples from Json files
+#Task 3 - Reading triples from Json files
 
 import json
 
@@ -48,9 +48,22 @@ def read_json_files(json_file):
         for triple in graph:
             if len(triple) != 3:
                 print("Triple must have only 2 vertices and a weight!")
+
+            elif not isinstance(triple[0],str):
+                raise TypeError("vertex 1 must be a string!")
+                    
+            elif not isinstance(triple[1],str):
+                raise TypeError("vertex 2 must be a string!")
+                    
+            elif not isinstance(triple[2],(int,float)):
+                raise ValueError("weight must be a number!")
+
+            elif triple[2] <= 0:
+                raise ValueError("weight must be greater than zero!")
             
-    print(f"Graph from json file : {graph}") 
-            
+    return graph 
                    
 json_file = "Data/graph_1.jsn"
-read_json_files(json_file)
+graph = read_json_files(json_file)
+for triple in graph:
+    print([[triple[0], triple[1], triple[2]]])

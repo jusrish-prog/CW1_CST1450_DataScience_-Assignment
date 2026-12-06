@@ -1,4 +1,5 @@
 #CST 1450 Data Science Assignment - Minimum Weight Spanning tree
+#Please Note that main.py conatins Task1,Task 4 and Task 5.
 
 #Task 1
 class Edge:
@@ -140,7 +141,7 @@ if __name__ == "__main__":
 
     edge_1 = Edge("A","B",3)
     edge_2 = Edge("D","B",2)
-    edge_3 = Edge("A","D",5)
+    edge_3 = Edge("C","E",5)
     graph = Graph()
 
     graph.add_edge(edge_1)
