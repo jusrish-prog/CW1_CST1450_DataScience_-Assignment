@@ -1,7 +1,8 @@
 #CST 1450 Data Science Assignment - Minimum Weight Spanning tree
-#Please Note that main.py conatins Task1,Task 4 and Task 5.
+#Please Note that main.py contains Task1,Task 4 and Task 5.
 
-#Task 1
+#Task 1 - Creating Edge and Graph classes.
+
 class Edge:
     def __init__(self,vertex_1,vertex_2,weight):
 
@@ -141,7 +142,7 @@ if __name__ == "__main__":
 
     edge_1 = Edge("A","B",3)
     edge_2 = Edge("D","B",2)
-    edge_3 = Edge("C","E",5)
+    edge_3 = Edge("A","D",5)
     graph = Graph()
 
     graph.add_edge(edge_1)
@@ -151,22 +152,23 @@ if __name__ == "__main__":
     for edge in graph.edges:
         print(edge.vertex_1, edge.vertex_2, edge.weight) 
 
-    # print(graph.list_vertices())
-    # print(graph.adjacent_vertices("B","A"))
-    # print(graph.neighbours("B"))
+    print(f"Vertices in graph : {graph.list_vertices()}")
+    print(f"Adjacency : {graph.adjacent_vertices("B","D")}")
+    print(f"Neighbours of given vertex : {graph.neighbours("A")}")
 
 
 
     graph.union_find()
-    # graph.union("A","D")
+    graph.union("A","D")
 
-    print(graph.parent)
-    print(graph.find("A"))
+    print(f"Initial dictionary : {graph.parent}")
+    print(f"Root of given vertex : {graph.find("A")}")
     
-    print(graph.check_connection())
-    print(graph.parent)
+    print(f"Connected : {graph.check_connection()}")
+    print(f"Updated Dictionary : {graph.parent}")
 
     mst_edges, total_weight = graph.mst()
     for edge in mst_edges:
         print(edge.vertex_1, edge.vertex_2, edge.weight)
-    print(f"Total Weight = {total_weight}")
+
+    print(f"Total Weight of Mst = {total_weight}")
