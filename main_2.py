@@ -1,4 +1,4 @@
-# This is main2.py, which contains Task 2 and Task 3
+# This is main_2.py, which contains Task 2 and Task 3
 
 #Task 2- Returning a graph 
 
@@ -34,7 +34,7 @@ list_triples = [("A","C",1),("B","C",2),("C","D",3)]     #Creating a list of tri
 
 graph = check_triples(list_triples)                      #Function call assigned to variable 'graph'.
 for edge in graph.edges:                                 #Looping through each edge in graph.edges list.
-    print([[edge.vertex_1,edge.vertex_2,edge.weight]])   #Printing edges.
+    print([[edge.vertex_1,edge.vertex_2,edge.weight]])   #Printing edges/Graph.
 
 
 
@@ -67,8 +67,8 @@ def read_json_files(json_file):                         #Defining function to re
             
     return graph                                        #Returning graph
                    
-json_file = "Data/graph_1.jsn"                          #Chosen json file assigned to variable.
-
+json_file = "Data/graph_3.jsn"                          #Chosen json file assigned to variable.
+#Add checks to json file 3(one triple has same 2 vertex!)
 graph = read_json_files(json_file)                      #Function call assigned to variable 'graph'.
 result = []                                             #Creating a result list.
 

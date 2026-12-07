@@ -3,47 +3,47 @@
 
 #Task 1 - Creating Edge and Graph classes.
 
-class Edge:
-    def __init__(self,vertex_1,vertex_2,weight):
+class Edge:                                       #Creating edge class.
+    def __init__(self,vertex_1,vertex_2,weight):  #Constructor method to construct an object(init = initialize, self is given and the rest are attributes).
 
-        if not isinstance(weight,(int,float)):
-            raise TypeError("Weight should be a number!(not a string)")
+        if not isinstance(weight,(int,float)):                          #Checking if weight is a number and raising error when incorrect.
+            raise TypeError("Weight should be a number!(not a string)") 
 
-        if weight <= 0:
+        if weight <= 0:                                                 #Checking if weight is greater than zero and raising error when incorrect.
             raise ValueError("Weight should be greater than zero(0)!")
 
-        self.vertex_1 = vertex_1
+        self.vertex_1 = vertex_1  #Defining the object attributes one by one.
         self.vertex_2 = vertex_2
         self.weight = weight
 
-class Graph:
-    def __init__(self):
-        self.edges = []
+class Graph:               #Creating Graph class.
+    def __init__(self):    #Constructor method to construct object.(init == initialize).No object attributes are given.
+        self.edges = []    #Defining self.edges list(graph.edges).
 
-    def add_edge(self,edge):
-        if edge.vertex_1 == edge.vertex_2:
+    def add_edge(self,edge):                 #defining method for graph class.Edge is passed as argument.
+        if edge.vertex_1 == edge.vertex_2:   #Checking if an edge starts and ends with the same vertex. If true, an exception is raised.
             raise ValueError("Edge should not start and end with same vertex!")
 
         else:
-            self.edges.append(edge)
+            self.edges.append(edge)         #If edge does not start and end with same vertex, it is appended to self.edges(graph.edges).
 
-    def list_vertices(self):
-        vertices = set()
+    def list_vertices(self):                #Defining method for graph class.No argument is passed as method will only vertices in self.edges.
+        vertices = set()                    #Vertices set is defined.
 
-        for edge in self.edges:
-            vertices.add(edge.vertex_1)
+        for edge in self.edges:             #Looping through each edge in self.edges.
+            vertices.add(edge.vertex_1)     #Vertex 1 and vertex 2 are added to vertices.set().
             vertices.add(edge.vertex_2)
 
-        return vertices
+        return vertices                     #Vertices set is returned to function call.
 
-    def adjacent_vertices(self,vertex1,vertex2):
+    def adjacent_vertices(self,vertex1,vertex2):    #defining method for graph class to check if two vertices are adjacent.(2 vertices are passed as argument).
 
-        for edge in self.edges:
-            if vertex1 == edge.vertex_1 and vertex2 == edge.vertex_2:
+        for edge in self.edges:                                        #Looping through each edge in self.edges.
+            if vertex1 == edge.vertex_1 and vertex2 == edge.vertex_2:  #
                 return True
 
             if vertex2 == edge.vertex_1 and vertex1 == edge.vertex_2:
-                            return True
+                return True
             
         return False
 
