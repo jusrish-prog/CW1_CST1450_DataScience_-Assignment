@@ -58,6 +58,9 @@ def read_json_files(json_file):                         #Defining function to re
                     
             elif not isinstance(triple[1],str):                          #Checking whether vertex 2 is a string and raising error if incorrect.
                 raise TypeError("vertex 2 must be a string!")
+
+            elif triple[0] == triple[1]:                                 #Checking whether vertex 1 and vertex 2 are different and raising error if incorrect.
+                raise ValueError("vertex 1 and vertex 2 must be different!")
                     
             elif not isinstance(triple[2],(int,float)):                  #Checking whether weight is a number and raising error if incorrect.
                 raise ValueError("weight must be a number!")
@@ -67,7 +70,7 @@ def read_json_files(json_file):                         #Defining function to re
             
     return graph                                        #Returning graph
                    
-json_file = "Data/graph_3.jsn"                          #Chosen json file assigned to variable.
+json_file = "Data/graph_1.jsn"                          #Chosen json file assigned to variable.
 #Add checks to json file 3(one triple has same 2 vertex!)
 graph = read_json_files(json_file)                      #Function call assigned to variable 'graph'.
 result = []                                             #Creating a result list.
