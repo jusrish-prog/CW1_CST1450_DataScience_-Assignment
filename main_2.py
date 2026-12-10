@@ -74,7 +74,7 @@ def read_json_files(json_file):                         #Defining function to re
 
 if __name__ == "__main__":   
 
-    json_file = "Data/graph_1.jsn"                          #Chosen json file assigned to variable.
+    json_file = "Data/graph_4.jsn"                          #Chosen json file assigned to variable.
 
     graph = read_json_files(json_file)                      #Function call assigned to variable 'graph'.
     result = []                                             #Creating a result list.
