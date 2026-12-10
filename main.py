@@ -103,7 +103,7 @@ class Graph:               #Creating Graph class.
         if len(count) == 1:                           #If length of count set is 1, returned value is True.
             return True
         else:
-            return False                             #If length of count set not 1(less or greater), returned value is False.
+            return False                              #If length of count set not 1(less or greater), returned value is False.
            
 
 #Task 5 - Kruskal Algorithm
@@ -140,7 +140,7 @@ class Graph:               #Creating Graph class.
 
 #Checking and Testing of Edge/Graph
 
-if __name__ == "__main__":                                                #if __name__ == "__main__". only runs the code on this py file.(main)
+if __name__ == "__main__":   #if __name__ == "__main__". only runs the code on this py file.(main)
 
     edge_1 = Edge("A","B",3) #Creating edge object and assigning it to edge variable.
     edge_2 = Edge("D","B",2)
@@ -151,7 +151,7 @@ if __name__ == "__main__":                                                #if __
     graph.add_edge(edge_2)
     graph.add_edge(edge_3)
 
-    for edge in graph.edges:                             #Looping through each edge in graph.edges, then printing each edge's vertices and weight.
+    for edge in graph.edges:                                       #Looping through each edge in graph.edges, then printing each edge's vertices and weight.
         print(edge.vertex_1, edge.vertex_2, edge.weight) 
 
     print(f"Vertices in graph : {graph.list_vertices()}")          #Printing set of vertices in graph.
