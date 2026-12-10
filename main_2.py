@@ -33,10 +33,12 @@ def check_triples(list_triples):  #Creating function to take a list of triples.
 list_triples = [("A","C",1),("B","C",2),("C","D",3)]     #Creating a list of triples.
 
 graph = check_triples(list_triples)                      #Function call assigned to variable 'graph'.
-for edge in graph.edges:                                 #Looping through each edge in graph.edges list.
-    print([[edge.vertex_1,edge.vertex_2,edge.weight]])   #Printing edges/Graph.
+result_Task2 = []                                        #Creating list to store result of Task 2.
 
+for edge in graph.edges:                                             #Looping through each edge in graph.edges list.
+    result_Task2.append([edge.vertex_1, edge.vertex_2, edge.weight]) #Adding edges to list.we use edges.attribute to be able to see printed output. 
 
+print(f"Graph from task 2: {result_Task2}")                          #Priting Graph.
 
 
 #Task 3 - Reading triples from Json files
@@ -69,13 +71,15 @@ def read_json_files(json_file):                         #Defining function to re
                 raise ValueError("weight must be greater than zero!")
             
     return graph                                        #Returning graph
-                   
-json_file = "Data/graph_1.jsn"                          #Chosen json file assigned to variable.
-#Add checks to json file 3(one triple has same 2 vertex!)
-graph = read_json_files(json_file)                      #Function call assigned to variable 'graph'.
-result = []                                             #Creating a result list.
 
-for triple in graph:                                    #Looping through each triple in json file.
-    result.append(triple)                               #Adding each triple to result list.
+if __name__ == "__main__":   
 
-print(f"\nGraph from Json file : {result}")             #Printing graph from json file.
+    json_file = "Data/graph_1.jsn"                          #Chosen json file assigned to variable.
+
+    graph = read_json_files(json_file)                      #Function call assigned to variable 'graph'.
+    result = []                                             #Creating a result list.
+
+    for triple in graph:                                    #Looping through each triple in json file.
+        result.append(triple)                               #Adding each triple to result list.
+
+    print(f"\nGraph from Json file : {result}")             #Printing graph from json file.
