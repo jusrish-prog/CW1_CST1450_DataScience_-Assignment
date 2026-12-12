@@ -95,10 +95,14 @@ class Graph:               #Creating Graph class.
 
         for edge in self.edges:                       #Looping through each edge in self.edges(graph.edges).  
             self.union(edge.vertex_1,edge.vertex_2)   #Calling self.union here finds root of vertices of edge and change the root of vertex_1 to root of vertex_2.
+#Exp:Union("A","B") changes dictionary from {"A":"A","B":"B"} to {"A":"B","B":"B"}.This repeats for other vertices as well until last one.
+
 
         for vertex in self.parent:                    #Looping through each vertex in parent dictionary.
-            root = self.find(vertex)                  #parent of vertex 1 found using self.find and assigned to variable root.
-            count.add(root)                           #root added to count set.
+#Due to union above, parent dictionary changes; at some point, the vertices will have a common root.
+#Eg dict will look like this{"A":"B","B":"C","C":"C"}.So,find() will find only a common root for all vertices.
+            root = self.find(vertex)                  
+            count.add(root)                           #Common root added to count set.
 
         if len(count) == 1:                           #If length of count set is 1, returned value is True.
             return True
