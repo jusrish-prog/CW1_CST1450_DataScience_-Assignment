@@ -6,7 +6,7 @@ from main import Edge                #Importing Edge and Graph classes from main
 from main import Graph
 
 import json                          #Importing json to work with json files.
-4
+
 json_file = "Data/graph_4.jsn"       #Chosen json file assigned to variable.
 vertices = set()                     #Creating a new set called 'vertices'.
 
