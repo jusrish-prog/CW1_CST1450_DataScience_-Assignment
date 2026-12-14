@@ -50,4 +50,4 @@ if __name__ == "__main__":                               #if __name__ == "__main
     print(f"Total Weight of Tree for json file: {total_weight_json}") #Printing weight of mst from json file.
 
 
-    
+ 
